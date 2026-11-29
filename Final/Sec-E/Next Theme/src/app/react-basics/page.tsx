@@ -38,22 +38,42 @@ function Counter() {
   );
 }
 
-// list == add + show/hide
+// list + add + show/hide
+function CourseList() {
+  const [course, setCourse] = useState([
+    { id: 1, name: "AWT", students: 40 },
+    { id: 2, name: "DS", students: 30 },
+  ]); 
 
-function CourseList(){
-  const [course,setCourse]= useState([
-      { id: 1, name: "AWT", students:40},
-        {id: 2, name: "DS", students:30},
-      
-    ]),
-    const [newName, setName] = useState("");
-    const[show,setShow]= useState(true);
+  const [newName, setName] = useState("");
+  const [show, setShow] = useState(true);
 
-    function addCourse(){
-      if (newName==="")
-        return;
-      setCourse([...course, {id: Data.now(),name:newName,students: 0}]);
-      setName("");
-    }
+  function addCourse() {
+    if (newName === "") return;
+    setCourse([...course, { id: Date.now(), name: newName, students: 0 }]); // ✅ Date
+    setName("");
+  }
+  
 
+  return (
+    <div>
+      <h2 className="text-xl font semibold">Course(course.leanth)</h2>
+      <input value={newName} 
+      onChange={(e)=>setName(e.target.value)}
+      placeholder=" New Course Name"
+      className="mr-2 rounded border px-3"
+      />
+      <button onClick={addCourse} className="mr-2 rounded border px-3"> Add</button>
+    <button onClick={()=>setShow(!show)} className="mr-2 rounded border px-3"> 
+      {show ? "Hide":"Show"}</button>
+      {show && course.map((c)=>(<CourseCard key={c.id} name = {c.name} students={c.students}/>)
+      )}
+    </div>
+  )
+
+  //Main Page 
+  
 }
+
+
+
