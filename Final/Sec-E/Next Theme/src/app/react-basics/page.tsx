@@ -71,9 +71,20 @@ function CourseList() {
     </div>
   )
 
-  //Main Page 
-  
+ 
 }
+
+ //Main Page 
+  export default function ReactBasicsPage(){
+    return(
+      <main className="mx-auto max-w-xl p-10">
+      <Header />
+      <Counter/>
+      <CourseList/>
+      </main>
+    );
+  }
+  
 
 
 
