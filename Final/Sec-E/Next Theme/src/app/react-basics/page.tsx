@@ -37,3 +37,23 @@ function Counter() {
     </div>
   );
 }
+
+// list == add + show/hide
+
+function CourseList(){
+  const [course,setCourse]= useState([
+      { id: 1, name: "AWT", students:40},
+        {id: 2, name: "DS", students:30},
+      
+    ]),
+    const [newName, setName] = useState("");
+    const[show,setShow]= useState(true);
+
+    function addCourse(){
+      if (newName==="")
+        return;
+      setCourse([...course, {id: Data.now(),name:newName,students: 0}]);
+      setName("");
+    }
+
+}
