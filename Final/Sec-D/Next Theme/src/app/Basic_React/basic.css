@@ -1,0 +1,5 @@
+main{max-width: 500px;margin: 40px auto;font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;}
+h1{font-family: 'Courier New', Courier, monospace; font-size: 30px; font-weight: bold;}
+h2,h3 {font-weight: bold;margin-top: 15px;}
+button{border: 1px solid;padding: 5px;}
+input{border: 1px solid; padding: 4px; margin: 2px;}
