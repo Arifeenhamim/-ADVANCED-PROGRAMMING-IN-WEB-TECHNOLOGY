@@ -1,6 +1,19 @@
+import Link from "next/link";
 
-export default function Home() {
-  return(
-    <div className="p-4 text-lg font-bold text-red-500">Hello, Next.js!</div>
-  )
+export default function MainPage() {
+  return (
+    <main>
+      <h1>Main Page</h1>
+      <p>This is the main page of the Next.js application.</p>
+
+ <Link href="/about">About</Link>
+ <br />
+ <Link href="/contact">Contact</Link>    
+<br />
+<Link href="/Basic_React">Basic React</Link>
+<br />
+
+<Link href="/courses">Courses</Link>
+    </main>
+  );
 }
