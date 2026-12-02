@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./site.css";   // 🆕 our custom styles
 
 export const metadata: Metadata = {
   title: "FST Portal | AIUB",

@@ -1,0 +1,152 @@
+/* =========================================================
+   site.css: shared styles for About, Contact, Courses, React page
+   Every rule starts with .page, so the login page is NOT affected
+   ========================================================= */
+
+/* ---------- Page container ---------- */
+.page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2937;
+}
+
+/* ---------- Headings and text ---------- */
+.page h1 {
+  font-size: 32px;
+  font-weight: bold;
+  color: #1e3a8a;
+  margin-bottom: 8px;
+}
+
+.page h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 24px 0 12px;
+}
+
+.page h3 {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.page p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 4px 0;
+}
+
+/* ---------- Navigation bar (links at the top) ---------- */
+.page .nav {
+  display: flex;
+  gap: 16px;
+  padding: 12px 16px;
+  margin-bottom: 30px;
+  background: #1e3a8a;
+  border-radius: 8px;
+}
+
+.page .nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.page .nav a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Normal links ---------- */
+.page a {
+  color: #2563eb;
+}
+
+/* ---------- Stats boxes (total courses / students) ---------- */
+.page .stats {
+  display: flex;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.page .stat-box {
+  flex: 1;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+.page .stat-number {
+  font-size: 28px;
+  font-weight: bold;
+  color: #1e3a8a;
+}
+
+/* ---------- Course cards in a grid ---------- */
+.page .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.page .card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.page .card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.page .code {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.page .badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #ffedd5;
+  color: #c2410c;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* ---------- Buttons and inputs (for the React page) ---------- */
+.page button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  margin: 4px 6px 4px 0;
+  cursor: pointer;
+}
+
+.page button:hover {
+  background: #1d4ed8;
+}
+
+.page input {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-right: 6px;
+}
+
+/* ---------- Info box (contact page) ---------- */
+.page .info-box {
+  background: #f9fafb;
+  border-left: 4px solid #2563eb;
+  padding: 16px;
+  border-radius: 6px;
+  margin: 16px 0;
+}
