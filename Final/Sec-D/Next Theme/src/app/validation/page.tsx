@@ -52,9 +52,11 @@ function handleSubmit(ev:React.FormEvent<HTMLFormElement>){
     const found= validate(); // call the validation function
     setErrors(found); // set the errors state
 
-    if (Object.keys(found).length > 0){ // if no errors
-        setSuccess(false); // set success state
-     }
+    if (Object.keys(found).length > 0) { // if there ARE errors
+  setSuccess(false); // hide the success message
+  return;     // add return here to prevent further execution , sorry       
+}
+setSuccess(true); // only reached when there are no errors
      setSuccess(true); // set success state
      console.log("Valid Data", {name,email,password,confirm});
    
