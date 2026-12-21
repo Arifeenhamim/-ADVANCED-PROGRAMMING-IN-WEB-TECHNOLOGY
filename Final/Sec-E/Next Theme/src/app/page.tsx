@@ -18,6 +18,7 @@ export default function MainPage()
            <Link href={"/react-basics"}>Go to React Page </Link>
            <br />
            <Link href={"/courses"}>Go to Course Page </Link>
+            <Link href={"/validation"}>Go to Validation Page </Link>
 
 
         </main>
