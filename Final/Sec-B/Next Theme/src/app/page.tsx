@@ -9,6 +9,7 @@ export default function HomePage() {
      <nav>
     <Link href="/About">About Page</Link>
     <Link href="/Basic_React">React Practice Page</Link>
+    <Link href="/Validation">Validation Page</Link>
      </nav>
      
     </main>
