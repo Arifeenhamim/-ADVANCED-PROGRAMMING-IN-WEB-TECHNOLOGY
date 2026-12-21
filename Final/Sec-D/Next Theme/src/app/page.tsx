@@ -14,6 +14,9 @@ export default function MainPage() {
 <br />
 
 <Link href="/courses">Courses</Link>
+<br/>
+
+<Link href="/validation">Validation</Link>
     </main>
   );
 }
