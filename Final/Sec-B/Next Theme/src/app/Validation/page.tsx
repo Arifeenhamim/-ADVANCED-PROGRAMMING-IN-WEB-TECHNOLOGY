@@ -7,18 +7,16 @@ type Errors = {
   password?: string;
   confirm?: string;
 };
-// this is for the form data
+// 
 export default function ValidationPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-    // Massage flag
-    const [errors, setErrors] = useState<Errors>({}); // start empty= no errors
-    const [success, setSuccess] = useState(false); // start empty= no success massage
-  // validation function
-  function validate(): Errors {
+const [errors, setErrors] = useState<Errors>({}); // start empty= no errors
+const [success, setSuccess] = useState(false);
 
+function validate(): Errors {
     const e: Errors = {}; // empty object
     if (name.trim() === "") {
       e.name = "Name is required";
@@ -40,25 +38,24 @@ export default function ValidationPage() {
     } else if (confirm !== password) {
       e.confirm = "Passwords do not match";
     }
-    return e;
-  }
 
-  function handleSubmit(ev: React.FormEvent<HTMLFormElement>) {
-    ev.preventDefault(); // prevent page reload
+    return e;
+}
+
+function handleSubmit(ev: React.FormEvent<HTMLFormElement>) {
+    ev.preventDefault();
     const newErrors = validate();
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) {
-      setSuccess(false); // hide the success message
+        setSuccess(false); // hide the success message
       return; // add return here to prevent further execution
     }
     setSuccess(true); // only reached when there are no errors
     console.log("Valid Data", { name, email, password, confirm });
-
-  }
-
-  return (
+}
+return (
   <main>
-    <h1>Validation Page</h1>
+    <h1>Validation Form</h1>
     <form onSubmit={handleSubmit}>
       <div>
         <label htmlFor="name">Name:</label>
@@ -66,9 +63,9 @@ export default function ValidationPage() {
           type="text"
           id="name"
           value={name}
-          onChange={(ev) => setName(ev.target.value)}
+          onChange={(e) => setName(e.target.value)}
         />
-        {errors.name && <span className="error" style={{ color: "red" }}>{errors.name}</span>}
+        {errors.name && <p style={{ color: "red" }}> {errors.name}</p>}
       </div>
       <div>
         <label htmlFor="email">Email:</label>
@@ -76,9 +73,9 @@ export default function ValidationPage() {
           type="email"
           id="email"
           value={email}
-          onChange={(ev) => setEmail(ev.target.value)}
+          onChange={(e) => setEmail(e.target.value)}
         />
-        {errors.email && <span className="error" style={{ color: "red" }}>{errors.email}</span>}
+        {errors.email && <p style={{ color: "red" }}> {errors.email}</p>}
       </div>
       <div>
         <label htmlFor="password">Password:</label>
@@ -86,9 +83,9 @@ export default function ValidationPage() {
           type="password"
           id="password"
           value={password}
-          onChange={(ev) => setPassword(ev.target.value)}
+          onChange={(e) => setPassword(e.target.value)}
         />
-        {errors.password && <span className="error" style={{ color: "red" }}>{errors.password}</span>}
+        {errors.password && <p style={{ color: "red" }}> {errors.password}</p>}
       </div>
       <div>
         <label htmlFor="confirm">Confirm Password:</label>
@@ -96,20 +93,15 @@ export default function ValidationPage() {
           type="password"
           id="confirm"
           value={confirm}
-          onChange={(ev) => setConfirm(ev.target.value)}
+          onChange={(e) => setConfirm(e.target.value)}
         />
-        {errors.confirm && <span className="error" style={{ color: "red" }}>{errors.confirm}</span>}
+        {errors.confirm && <p style={{ color: "red" }}> {errors.confirm}</p>}
       </div>
-      {success && (
-        <div className="success">
-          Form submitted successfully!
-        </div>
-      )}
       <button type="submit">Submit</button>
     </form>
-    {success && <p style={{ color: "green" }}>Form submitted successfully!</p>}
+    {success && (
+      <p className="success">Form submitted successfully!</p>
+    )}
   </main>
-
-
-  )
+);
 }

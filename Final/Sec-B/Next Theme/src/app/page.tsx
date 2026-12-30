@@ -1,17 +1,26 @@
+// Folder "about"+ "contact"
 import Link from "next/link";
 
-export default function HomePage() {
-  return (
-    <main className="page">
-      <h1>Home Page</h1>
-      <p>Welcome to the home page of my Next.js app.</p>
-      <p>Here I am learning pages, links, components and CSS in Next.js.</p>
-     <nav>
-    <Link href="/About">About Page</Link>
-    <Link href="/Basic_React">React Practice Page</Link>
-    <Link href="/Validation">Validation Page</Link>
-     </nav>
-     
-    </main>
-  );
+export default function MainPage()
+
+{
+
+    return(
+        <main>
+            <h1> 
+                Home Page
+            </h1>
+            <p> This is the Home page </p>
+           <Link href={"/contact"}>Go to Cotant Page </Link> 
+           <br/>
+           <Link href={"/about"}>Go to about Page </Link>
+           <br />
+           <Link href={"/react-basics"}>Go to React Page </Link>
+           <br />
+           <Link href={"/courses"}>Go to Course Page </Link>
+            <Link href={"/validation"}>Go to Validation Page </Link>
+
+
+        </main>
+    );
 }
